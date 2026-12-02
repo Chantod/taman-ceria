@@ -31,8 +31,14 @@ export function applyShot(world, name) {
     setPlot(world, 1, 4, 'labu', 0.55);
     setPlot(world, 2, 1, 'jagung', 0.35, true);
     setPlot(world, 2, 3, 'tomat', 0.7);
+    setPlot(world, 2, 0, 'stroberi', 0.5, true);
+    setPlot(world, 2, 2, 'labu', 0.25);
+    setPlot(world, 2, 4, 'wortel', 0.8, true);
+    setPlot(world, 2, 5, 'jagung', 0.15);
+    setPlot(world, 3, 0, 'tomat', 0.65, true);
+    setPlot(world, 3, 2, 'stroberi', 0.9);
     world.weather = { id: 'sunny', name: 'Cerah', icon: '☀️', weight: 0.5 };
-    world.log = ['Selamat datang di Taman Ceria! Tanam benih pertamamu.', 'Siram tanaman agar cepat tumbuh.'];
+    world.log = ['Selamat datang! Tanam benih pertamamu.', 'Siram tanaman agar cepat tumbuh.'];
   } else if (name === 'play') {
     world.day = 14;
     world.coins = 148;
@@ -57,7 +63,7 @@ export function applyShot(world, name) {
     setPlot(world, 3, 1, 'labu', 1.0);
     setPlot(world, 3, 3, 'jagung', 0.7, true);
     world.weather = { id: 'cloudy', name: 'Berawan', icon: '☁️', weight: 0.25 };
-    world.log = ['Hama muncul di stroberi — klik untuk mengusirnya!', 'Musim Panas: tomat & jagung tumbuh subur.'];
+    world.log = ['Hama di stroberi — klik untuk mengusir!', 'Musim Panas: tomat & jagung tumbuh subur.'];
   } else if (name === 'harvest') {
     world.day = 23;
     world.coins = 312;
@@ -83,7 +89,7 @@ export function applyShot(world, name) {
     setPlot(world, 3, 2, 'stroberi', 1.0);
     setPlot(world, 3, 4, 'tomat', 0.45);
     world.weather = { id: 'sunny', name: 'Cerah', icon: '☀️', weight: 0.5 };
-    world.log = ['Panen besar! Labu musim gugur harganya naik.', 'Klik tanaman berkilau untuk memanen.'];
+    world.log = ['Panen besar! Labu musim gugur naik harga.', 'Klik tanaman berkilau untuk memanen.'];
   } else if (name === 'end') {
     world.day = 40;
     world.coins = 520;
@@ -106,6 +112,6 @@ export function applyShot(world, name) {
     setPlot(world, 3, 0, 'labu', 1.0);
     setPlot(world, 3, 2, 'wortel', 1.0);
     world.weather = { id: 'sunny', name: 'Cerah', icon: '☀️', weight: 0.5 };
-    world.log = ['🎉 PANEN RAYA! Kamu meraup Rp500 dari kebunmu!', 'Kebun emas — semua bed penuh panen.'];
+    world.log = ['🎉 PANEN RAYA! Rp500 diraup dari kebun!', 'Kebun emas — semua bed penuh panen.'];
   }
 }

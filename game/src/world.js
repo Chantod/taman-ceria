@@ -33,7 +33,7 @@ export function newWorld(seed = 7) {
     harvest: Object.fromEntries(CROPS.map((c) => [c.id, 0])),
     plots,
     weather: pick(random, WEATHERS),
-    log: ['Selamat datang di Taman Ceria! Tanam benih pertamamu.'],
+    log: ['Selamat datang! Tanam benih pertamamu.'],
     goalReached: false,
     over: false,
     selectedCrop: 'tomat',
@@ -66,7 +66,7 @@ export function plantSeed(world, plot) {
   const crop = cropById(world.selectedCrop);
   if (plot.crop) { say(world, 'Petak ini sudah ditanami.'); return false; }
   if ((world.seeds[crop.id] ?? 0) <= 0) {
-    say(world, `Benih ${crop.name} habis — beli dulu di toko benih.`);
+    say(world, `Benih ${crop.name} habis — beli dulu di toko.`);
     return false;
   }
   world.seeds[crop.id]--;
@@ -120,7 +120,7 @@ export function harvestPlot(world, plot) {
   say(world, `Panen ${crop.name}! +Rp${value}.`);
   if (!world.goalReached && world.earned >= GOAL_COINS) {
     world.goalReached = true;
-    say(world, '🎉 PANEN RAYA! Kamu meraup Rp500 dari kebunmu!');
+    say(world, '🎉 PANEN RAYA! Rp500 diraup dari kebun!');
   }
   return true;
 }
@@ -186,13 +186,13 @@ export function endDay(world) {
   world.day++;
   if (world.day > TOTAL_DAYS) {
     world.over = true;
-    say(world, `Musim selesai! Total panen: ${world.harvested} tanaman, Rp${world.earned} diraup.`);
+    say(world, `Musim selesai! Panen ${world.harvested}, Rp${world.earned}.`);
     return;
   }
   world.weather = rollWeather(world);
   if (world.weather.id === 'rain') {
     for (const plot of world.plots) if (plot.crop) plot.watered = true;
-    say(world, `Hari ${world.day} — hujan turun, semua tanaman tersiram gratis!`);
+    say(world, `Hari ${world.day} — hujan! Tanaman tersiram gratis.`);
   } else {
     say(world, `Hari ${world.day} (${season(world).name}) — cuaca ${world.weather.name.toLowerCase()}.`);
   }
